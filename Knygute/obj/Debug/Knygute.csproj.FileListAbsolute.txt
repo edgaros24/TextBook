@@ -1,0 +1,11 @@
+C:\Users\edgar\source\repos\Knygute\Knygute\bin\Debug\Knygute.exe.config
+C:\Users\edgar\source\repos\Knygute\Knygute\bin\Debug\Knygute.exe
+C:\Users\edgar\source\repos\Knygute\Knygute\bin\Debug\Knygute.pdb
+C:\Users\edgar\source\repos\Knygute\Knygute\obj\Debug\Knygute.csproj.AssemblyReference.cache
+C:\Users\edgar\source\repos\Knygute\Knygute\obj\Debug\Knygute.Properties.Resources.resources
+C:\Users\edgar\source\repos\Knygute\Knygute\obj\Debug\Knygute.csproj.GenerateResource.cache
+C:\Users\edgar\source\repos\Knygute\Knygute\obj\Debug\Knygute.csproj.CoreCompileInputs.cache
+C:\Users\edgar\source\repos\Knygute\Knygute\obj\Debug\Knygute.exe
+C:\Users\edgar\source\repos\Knygute\Knygute\obj\Debug\Knygute.pdb
+C:\Users\edgar\source\repos\Knygute\Knygute\obj\Debug\Knygute.Form1.resources
+C:\Users\edgar\source\repos\Knygute\Knygute\obj\Debug\Knygute.AddUpdateForm.resources
