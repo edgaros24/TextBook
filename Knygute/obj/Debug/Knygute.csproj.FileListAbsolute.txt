@@ -9,3 +9,4 @@ C:\Users\edgar\source\repos\Knygute\Knygute\obj\Debug\Knygute.exe
 C:\Users\edgar\source\repos\Knygute\Knygute\obj\Debug\Knygute.pdb
 C:\Users\edgar\source\repos\Knygute\Knygute\obj\Debug\Knygute.Form1.resources
 C:\Users\edgar\source\repos\Knygute\Knygute\obj\Debug\Knygute.AddUpdateForm.resources
+C:\Users\edgar\source\repos\Knygute\Knygute\obj\Debug\Knygute.exe.config
