@@ -13,11 +13,32 @@ namespace Knygute
         private static readonly string connectionString = 
             "Data Source=DESKTOP-G3THV3D\\MSSQLEXPRESS;Initial Catalog=Restaurant;Integrated Security=True";
 
+        private static SqlConnection conn;
+
         public static SqlConnection GetConnection()
         {
-            SqlConnection conn = new SqlConnection(connectionString);
-            conn.Open();
+            if (conn == null)
+            {
+                conn = new SqlConnection(connectionString);
+                try
+                {
+                    conn.Open();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Connection failed: " + ex.Message);
+                }
+            }
             return conn;
+        }
+
+        public static void CloseConnection()
+        {
+            if (conn != null && conn.State == System.Data.ConnectionState.Open)
+            {
+                conn.Close();
+                conn = null;
+            }
         }
     }
 }

@@ -15,22 +15,20 @@ namespace Knygute
     public partial class AddUpdateForm: Form
     {
         private string oldFullName, oldPhone, oldDOB;
+        private int? currentId = null;
         private bool isEdit = false; //tracks if the form is in edit mode
         public AddUpdateForm()
         {
             InitializeComponent();
         }
         // Constructor for Edit mode
-        public AddUpdateForm(string fullName, string phone, string dob)
+        public AddUpdateForm(int id, string fullName, string phone, string dob)
         {
             InitializeComponent();
 
             isEdit = true;
 
-            oldFullName = fullName;
-            oldPhone = phone;
-            oldDOB = dob;
-
+            currentId = id;
             textBox1.Text = fullName;
             textBox2.Text = phone;
             textBox3.Text = dob;
@@ -38,38 +36,30 @@ namespace Knygute
 
         private void button1_Click(object sender, EventArgs e)
         {
-            using (SqlConnection conn = DatabaseConnection.GetConnection())
+            SqlConnection conn = DatabaseConnection.GetConnection();
+            SqlCommand cmd;
+
+            if (currentId.HasValue) // edit mode
             {
-                SqlCommand cmd;
+                cmd = new SqlCommand("Book.dbo.sp_UpdateTextBook", conn);
+                cmd.CommandType = CommandType.StoredProcedure;
 
-                if (isEdit)
-                {
-                    // Update existing user
-                    cmd = new SqlCommand("Book.dbo.sp_UpdateTextBook", conn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-
-                    cmd.Parameters.AddWithValue("@OldFullName", oldFullName);
-                    cmd.Parameters.AddWithValue("@OldPhone", oldPhone);
-                    cmd.Parameters.AddWithValue("@OldDOB", DateTime.Parse(oldDOB));
-
-                    cmd.Parameters.AddWithValue("@NewFullName", textBox1.Text);
-                    cmd.Parameters.AddWithValue("@NewPhone", textBox2.Text);
-                    cmd.Parameters.AddWithValue("@NewDOB", DateTime.Parse(textBox3.Text));
-                }
-                else
-                {
-                    // Add new user
-                    cmd = new SqlCommand("Book.dbo.sp_AddToTextBook", conn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-
-                    cmd.Parameters.AddWithValue("@Full_Name", textBox1.Text);
-                    cmd.Parameters.AddWithValue("@Phone_Number", textBox2.Text);
-                    cmd.Parameters.AddWithValue("@Date_of_Birth", DateTime.Parse(textBox3.Text));
-                }
-
-                cmd.ExecuteNonQuery();
-                conn.Close();
+                cmd.Parameters.AddWithValue("@ID", currentId.Value);
+                cmd.Parameters.AddWithValue("@Full_Name", textBox1.Text);
+                cmd.Parameters.AddWithValue("@Phone_Number", textBox2.Text);
+                cmd.Parameters.AddWithValue("@Date_of_Birth", DateTime.Parse(textBox3.Text));
             }
+            else // add mode
+            {
+                cmd = new SqlCommand("Book.dbo.sp_AddToTextBook", conn);
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.AddWithValue("@Full_Name", textBox1.Text);
+                cmd.Parameters.AddWithValue("@Phone_Number", textBox2.Text);
+                cmd.Parameters.AddWithValue("@Date_of_Birth", DateTime.Parse(textBox3.Text));
+            }
+
+            cmd.ExecuteNonQuery();
 
             MessageBox.Show("Operation successful", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
             this.Close();

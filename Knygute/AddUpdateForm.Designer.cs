@@ -106,11 +106,11 @@
             this.label3.TabIndex = 6;
             this.label3.Text = "Date of Birth";
             // 
-            // AddForm
+            // AddUpdateForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(451, 473);
+            this.ClientSize = new System.Drawing.Size(432, 473);
             this.Controls.Add(this.textBox3);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.textBox2);
@@ -119,7 +119,7 @@
             this.Controls.Add(this.label1);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
-            this.Name = "AddForm";
+            this.Name = "AddUpdateForm";
             this.Text = "Add User";
             this.ResumeLayout(false);
             this.PerformLayout();
