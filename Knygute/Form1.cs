@@ -46,12 +46,15 @@ namespace Knygute
             {
                 DataGridViewRow row = dataGridView1.SelectedRows[0];
 
-                int id = Convert.ToInt32(row.Cells["ID"].Value);
-                string fullName = row.Cells["Full_Name"].Value.ToString();
-                string phone = row.Cells["Phone_Number"].Value.ToString();
-                string dob = row.Cells["Date_of_Birth"].Value.ToString();
+                AddUpdateForm editForm = new AddUpdateForm();
 
-                AddUpdateForm editForm = new AddUpdateForm( id, fullName, phone, dob);
+                editForm.IsEdit = true;
+                editForm.FullName = row.Cells["Full_Name"].Value.ToString();
+                editForm.Phone = row.Cells["Phone_Number"].Value.ToString();
+                editForm.DOB = row.Cells["Date_of_Birth"].Value.ToString();
+
+                editForm.Tag = row.Cells["ID"].Value;
+
                 editForm.ShowDialog();
                 LoadGrid();
             }
