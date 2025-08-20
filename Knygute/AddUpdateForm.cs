@@ -33,6 +33,19 @@ namespace Knygute
             }
         }
 
+        public static void ShowForm(bool isEdit, string fullName = "", string phone = "", string dob = "", object id = null)
+        {
+            using (AddUpdateForm form = new AddUpdateForm()) { 
+                form.IsEdit = isEdit;
+                form.FullName = fullName;
+                form.Phone = phone;
+                form.DOB = dob;
+                form.Tag = id;
+
+                form.ShowDialog();
+            }
+        }
+
         private void button1_Click(object sender, EventArgs e)
         {
             SqlConnection conn = DatabaseConnection.GetConnection();

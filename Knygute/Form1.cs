@@ -45,17 +45,13 @@ namespace Knygute
             if (dataGridView1.SelectedRows.Count > 0)
             {
                 DataGridViewRow row = dataGridView1.SelectedRows[0];
-
-                AddUpdateForm editForm = new AddUpdateForm();
-
-                editForm.IsEdit = true;
-                editForm.FullName = row.Cells["Full_Name"].Value.ToString();
-                editForm.Phone = row.Cells["Phone_Number"].Value.ToString();
-                editForm.DOB = row.Cells["Date_of_Birth"].Value.ToString();
-
-                editForm.Tag = row.Cells["ID"].Value;
-
-                editForm.ShowDialog();
+                AddUpdateForm.ShowForm(
+                    true,
+                    row.Cells["Full_Name"].Value.ToString(),
+                    row.Cells["Phone_Number"].Value.ToString(),
+                    Convert.ToDateTime(row.Cells["Date_of_Birth"].Value).ToString(),
+                    row.Cells["ID"].Value
+                    );
                 LoadGrid();
             }
         }
