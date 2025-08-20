@@ -14,24 +14,23 @@ namespace Knygute
 {
     public partial class AddUpdateForm: Form
     {
-        private string oldFullName, oldPhone, oldDOB;
-        private int? currentId = null;
-        private bool isEdit = false; //tracks if the form is in edit mode
+        public bool IsEdit { get; set; } = false;
+        public string FullName { get; set; }
+        public string Phone { get; set; }
+        public string DOB { get; set; }
         public AddUpdateForm()
         {
             InitializeComponent();
+            this.Load += AddUpdateForm_Load;
         }
-        // Constructor for Edit mode
-        public AddUpdateForm(int id, string fullName, string phone, string dob)
+        private void AddUpdateForm_Load(object sender, EventArgs e)
         {
-            InitializeComponent();
-
-            isEdit = true;
-
-            currentId = id;
-            textBox1.Text = fullName;
-            textBox2.Text = phone;
-            textBox3.Text = dob;
+            if (IsEdit)
+            {
+                textBox1.Text = FullName;
+                textBox2.Text = Phone;
+                textBox3.Text = DOB;
+            }
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -39,18 +38,20 @@ namespace Knygute
             SqlConnection conn = DatabaseConnection.GetConnection();
             SqlCommand cmd;
 
-            if (currentId.HasValue) // edit mode
+            if (IsEdit)
             {
+                // Update existing user
                 cmd = new SqlCommand("Book.dbo.sp_UpdateTextBook", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
 
-                cmd.Parameters.AddWithValue("@ID", currentId.Value);
+                cmd.Parameters.AddWithValue("@ID", this.Tag);
                 cmd.Parameters.AddWithValue("@Full_Name", textBox1.Text);
                 cmd.Parameters.AddWithValue("@Phone_Number", textBox2.Text);
                 cmd.Parameters.AddWithValue("@Date_of_Birth", DateTime.Parse(textBox3.Text));
             }
-            else // add mode
+            else
             {
+                // Add new user
                 cmd = new SqlCommand("Book.dbo.sp_AddToTextBook", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
 
